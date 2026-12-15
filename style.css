@@ -95,11 +95,38 @@ div.notice {
 
   display: grid;
   grid-template-columns: repeat(2, minmax(220px, 1fr));
-  gap: 1rem;
+  gap: 2rem;
+
+  /* width: min-content; */
+
+  justify-content: center;
+  align-items: center;
 }
 
-div.notice #noticeImage {
-  width: auto;
+@media (max-width: 600px) {
+  div.notice {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    width: auto;
+  }
+}
+
+@media (min-width: 600px) {
+  div.notice {
+    width: min-content !important;
+  }
+}
+
+div.notice * {
+  width: 75%;
+  height: auto;
+
+  align-self: center;
+  justify-self: center;
+}
+
+div.notice img {
+  max-width: 100%;
+  width: 100;
   height: auto;
 }
 
@@ -131,4 +158,47 @@ div .section hr {
 
 a:hover {
   font-size: 1.1rem;
+}
+
+.productContainer {
+  padding: 1rem;
+  border: solid 0.1rem rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+
+  width: fit-content;
+  height: 90%;
+
+  background-color: var(--section-background-colour);
+}
+
+.productName {
+  text-decoration: underline;
+}
+
+.productImage {
+  max-width: 90%;
+  width: auto;
+  height: auto;
+}
+
+#merchContainer {
+  padding: 1rem;
+  width: 80%;
+}
+
+#merchItems {
+  background-color: var(--section-background-colour);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(10rem, 1fr));
+  gap: 2rem;
+
+  max-width: 90%;
+  width: fit-content;
+  
+  overflow: auto;
+
+  padding: 1rem;
+  justify-content: center;
+  align-items: center;
 }

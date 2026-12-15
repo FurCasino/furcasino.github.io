@@ -1,0 +1,36 @@
+{
+    "products": [
+        {
+            "type": "keychain",
+            "name": "Cosmo Keychain",
+            "characters": ["Cosmo"],
+            "tags": ["cute"],
+
+            "image": "assets/merch/cosmo_keychain.png"
+        },
+        {
+            "type": "keychain",
+            "name": "Dergab Keychain",
+            "characters": ["Dergab"],
+            "tags": ["cute"],
+
+            "image": "assets/merch/dergab_keychain.png"
+        },
+        {
+            "type": "keychain",
+            "name": "The Notice Guy",
+            "characters": ["notice guy"],
+            "tags": ["what"],
+
+            "image": "assets/notice.png"
+        },
+        {
+            "type": "keychain",
+            "name": "The Notice Guy",
+            "characters": ["notice guy"],
+            "tags": ["what"],
+
+            "image": "assets/notice.png"
+        }
+    ]
+}
