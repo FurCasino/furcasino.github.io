@@ -1,3 +1,114 @@
+@font-face {
+  font-family: Marimpa;
+  src: url(assets/font/Marimpa.ttf)
+}
+
+:root {
+  --font: Marimpa, Arial, Helvetica, sans-serif;
+  --text-colour: #ecedf8;
+  --link-colour: #6287e0;
+}
+
 * {
+  transition: all ease-out 0.5s;
+}
+
+body {
+  padding: 1rem;
+  padding-top: 5rem;
+  font-family: var(--font);
+
+  background-color: #111316;
+  color: var(--text-colour);
+}
+
+#navbar {
   text-align: center;
+  
+  display: flex;
+  flex-direction: horizontal;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 1rem;
+  border: solid 0.1rem rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+
+  width: 55%;
+
+  background-color: #161725;
+  box-shadow: rgba(0, 0, 0, 0.25) 0.75rem 0.75rem;
+
+  list-style-type: none;
+
+  position: fixed;
+  top: 0;
+
+  z-index: 30000;
+}
+
+#navbar a {
+  color: var(--text-colour);
+}
+
+#watermark {
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+a {
+  color: var(--link-colour);
+}
+
+#titleImage {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  max-width: 125%;
+  height: auto;
+}
+
+.zoomHover:hover {
+  transform: scale(1.1);
+}
+
+div {
+  text-align: center;
+  
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+}
+
+div .section {
+  padding: 1rem;
+  border: solid 0.1rem rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+
+  width: 40%;
+
+  background-color: #161725;
+
+  box-shadow: rgba(0, 0, 0, 0.25) 0.75rem 0.75rem;
+}
+
+hr {
+  border-bottom: 0.1rem gray;
+  width: 60%;
+}
+
+div .section hr {
+  margin-top: 0;
+  width: 40%;
+  border-style: dashed;
+  opacity: 0.5
+}
+
+a:hover {
+  font-size: 1.1rem;
 }
