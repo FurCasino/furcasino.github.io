@@ -7,6 +7,10 @@
   --font: Marimpa, Arial, Helvetica, sans-serif;
   --text-colour: #ecedf8;
   --link-colour: #6287e0;
+
+  --section-background-colour: #;
+  --section-max-width: 1600px;
+  --section-width: 40%;
 }
 
 * {
@@ -85,14 +89,30 @@ div {
   align-items: center;
 }
 
-div .section {
+div.notice {
+  box-shadow:white 0 0.75rem !important;
+  border: solid 0.15rem white !important;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+div.notice #noticeImage {
+  width: auto;
+  height: auto;
+}
+
+div.section {
   padding: 1rem;
   border: solid 0.1rem rgba(255, 255, 255, 0.5);
   border-radius: 5px;
 
-  width: 40%;
+  max-width: var(--section-max-width);
+  width: var(--section-width);
+  height: auto;
 
-  background-color: #161725;
+  background-color: var(--section-background-colour);
 
   box-shadow: rgba(0, 0, 0, 0.25) 0.75rem 0.75rem;
 }
