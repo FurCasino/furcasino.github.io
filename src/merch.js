@@ -26,5 +26,10 @@
 
             merchDiv.appendChild(productContainer)
         }
+    } else {
+        let errorText = document.createElement('p')
+        errorText.textContent = "Merch Data failed to load, please refresh the page!"
+
+        merchDiv.appendChild(errorText)
     }
 })()

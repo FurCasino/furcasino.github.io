@@ -15,6 +15,7 @@
 
 * {
   transition: all ease-out 0.5s;
+  box-sizing: border-box;
 }
 
 body {
@@ -117,7 +118,7 @@ div.notice {
 }
 
 div.notice * {
-  width: 75%;
+  width: 90%;
   height: auto;
 
   align-self: center;
@@ -126,7 +127,6 @@ div.notice * {
 
 div.notice img {
   max-width: 100%;
-  width: 100;
   height: auto;
 }
 
@@ -165,7 +165,7 @@ a:hover {
   border: solid 0.1rem rgba(255, 255, 255, 0.5);
   border-radius: 5px;
 
-  width: fit-content;
+  width: 10rem;
   height: 90%;
 
   background-color: var(--section-background-colour);
@@ -191,12 +191,13 @@ a:hover {
 
   display: grid;
   grid-template-columns: repeat(3, minmax(10rem, 1fr));
-  gap: 2rem;
+  gap: 3rem;
 
   max-width: 90%;
   width: fit-content;
   
   overflow: auto;
+  height: 25rem;
 
   padding: 1rem;
   justify-content: center;
