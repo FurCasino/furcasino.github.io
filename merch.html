@@ -16,13 +16,13 @@
     </menu>
     <a href="index.html" id="titleLink"><img src="./assets/game_title.png" class="zoomHover" id="titleImage" /></a>
     <br><hr><br>
-    <div class="section notice">
+    <div class="notice">
       <img class="noticeImage" src="assets/notice.png">
       <div class="noticeContent">
         <h2>Notice</h2>
         <hr><br>
         <p>
-          We do not have the budget for merch, so for now, you'll have to use art onto customized things! <u>This does not mean that you can sell them though.</u>
+          We do not have the budget for merch, so for now, you'll have to use art onto customized things! <u>This does not mean that you can sell them though!</u>
         </p>
       </div>
     </div>
@@ -34,11 +34,14 @@
         <button id="searchButton">Search</button>
       </span>
       <br><hr><br>
-      <div class="section" id="merchItems"></div>
+      <div id="merchItemsContainer">
+        <menu id="merchTypeMenu"></menu>
+        <div class="section" id="merchItems"></div>
+      </div>
       <br>
     </div>
     <br><hr><br>
-    <p id="watermark">Made with passion by <u>base swag</u></p>
+    <p id="watermark">Made with passion by <u>base swag</u>.<br><img src="assets/baseswag_logo.png" id="watermarkLogo"></p>
   </div>
   <script src="src/merch.js"></script>
 </body>

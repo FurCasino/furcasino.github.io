@@ -1,7 +1,7 @@
 {
     "products": [
         {
-            "type": "keychain",
+            "type": "Keychain",
             "name": "Cosmo Keychain",
             "characters": ["Cosmo"],
             "tags": ["cute"],
@@ -9,7 +9,7 @@
             "image": "assets/merch/cosmo_keychain.png"
         },
         {
-            "type": "keychain",
+            "type": "Keychain",
             "name": "Dergab Keychain",
             "characters": ["Dergab"],
             "tags": ["cute"],
@@ -17,7 +17,14 @@
             "image": "assets/merch/dergab_keychain.png"
         },
         {
-            "type": "keychain",
+            "type": "Pin",
+            "name": "Flag of Pawlando",
+            "tags": ["flag"],
+
+            "image": "assets/merch/pawlando_pin.png"
+        },
+        {
+            "type": "Being",
             "name": "The Notice Guy",
             "characters": ["notice guy"],
             "tags": ["what"],
@@ -25,7 +32,7 @@
             "image": "assets/notice.png"
         },
         {
-            "type": "keychain",
+            "type": "Being",
             "name": "The Notice Guy",
             "characters": ["notice guy"],
             "tags": ["what"],
