@@ -8,6 +8,8 @@
   --text-colour: #ecedf8;
   --link-colour: #6287e0;
 
+  --background-colour: #111316;
+
   --section-background-colour: #161725;
   --section-max-width: 1600px;
   --section-width: auto;
@@ -17,7 +19,7 @@
 }
 
 * {
-  transition: all ease-out 0.5s;
+  transition: all cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.5s;
   box-sizing: border-box;
 }
 
@@ -44,7 +46,7 @@ body {
   padding-top: 5rem;
   font-family: var(--font);
 
-  background-color: #111316;
+  background-color: var(--background-colour);
   color: var(--text-colour);
 }
 
@@ -54,21 +56,27 @@ button {
   color: var(--text-colour);
   background-color: var(--button-background-colour);
 
-  border-style: none;
+  border-style: solid;
 
   margin: 1rem;
   padding: 0.5rem;
 
   border-radius: 5px;
+
+  border-color: rgba(0, 0, 0, 0);
 }
 
 button:hover {
   cursor: pointer;
   background-color: var(--button-hover-background-colour);
+
+  border-color: #3a2681;
 }
 
 button.active {
   background-color: var(--button-hover-background-colour) !important;
+
+  border-color: #3a2681;
 }
 
 #navbar {
@@ -121,12 +129,15 @@ a {
   justify-content: center;
   align-items: center;
 
-  max-width: 125%;
-  height: auto;
+  justify-self: center;
+  align-self: center;
+
+  max-width: 100%;
+  max-height: 100%;
 }
 
-.zoomHover:hover {
-  transform: scale(1.1);
+#titleImage:hover {
+  transform: rotate(2deg) scale(1.1);
 }
 
 div {
@@ -152,19 +163,6 @@ div.notice {
   align-items: center;
 
   padding: 1rem;
-}
-
-@media (max-width: 600px) {
-  div.notice {
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    width: fit-content;
-  }
-}
-
-@media (min-width: 600px) {
-  div.notice {
-    width: min-content !important;
-  }
 }
 
 div.notice * {
@@ -256,7 +254,6 @@ a:hover {
   object-fit: cover;
 
   margin: 1rem;
-  margin-bottom: 2rem;
 
   background-color: #2e3338;
   padding: 0.5rem;
@@ -267,9 +264,17 @@ a:hover {
   justify-self: center;
 }
 
+.productOwners {
+  margin-bottom: 2rem;
+  font-size: 0.5rem;
+}
+
 #merchContainer {
   padding: 1rem;
-  width: 80%;
+  max-width: 80%;
+  width: fit-content;
+
+  height: auto;
 }
 
 #merchItemsContainer {
@@ -286,10 +291,13 @@ a:hover {
   display: flex;
   flex-direction: column;
   padding: 1rem;
+
+  justify-content: center;
+  margin: 0;
 }
 
 #merchItems {
-  background-color: var(--section-background-colour);
+  background-color: var(--background-colour);
 
   display: grid;
   grid-template-columns: repeat(3, minmax(10rem, 1fr));
@@ -304,4 +312,58 @@ a:hover {
   padding: 1rem;
   align-items: center;
   text-align: center;
+
+  align-self: center;
+  justify-self: center;
+}
+
+#merchItems.noneFound {
+  display: grid;
+  grid-template-columns: auto;
+}
+
+@media (max-width: 600px) {
+  div.notice {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    width: fit-content;
+  }
+
+  #merchItemsContainer {
+    grid-template-columns: auto;
+  }
+
+  #merchItems {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+
+  #merchTypeMenu {
+    flex-direction: row;
+  }
+}
+
+#searchBar {
+  font-family: var(--font);
+
+  border-radius: 5px;
+  border-style: solid;
+
+  padding: 0.5rem;
+
+  background-color: var(--background-colour);
+  color: var(--text-colour)
+}
+
+@media (min-width: 600px) {
+  div.notice {
+    width: min-content !important;
+  }
+}
+
+.translucent {
+  opacity: 0.5;
+}
+
+.noneFoundText {
+  align-self: center;
+  justify-self: center;
 }

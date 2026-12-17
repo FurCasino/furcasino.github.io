@@ -4,14 +4,30 @@
     const merchDiv = document.getElementById("merchItems")
     const merchTypeMenu = document.getElementById("merchTypeMenu")
 
+    const searchBar = document.getElementById("searchBar")
+    const searchButton = document.getElementById("searchButton")
+    
     const merchTypes = []
+
     let activeMerchTypes = []
+    let search = ""
 
     const merchRes = await fetch("./src/merch.json")
 
     function renderMerches(merchJSON) {
         merchDiv.replaceChildren()
-        for(let i = 0; i < merchJSON.length; i++) {
+        merchDiv.classList.remove("noneFound")
+
+        if (merchJSON.length <= 0) {
+            let textElem = document.createElement("p")
+            textElem.classList.add("translucent", "noneFoundText")
+            textElem.textContent = "No Merch Found!"
+
+            merchDiv.classList.add("noneFound")
+            merchDiv.appendChild(textElem)
+        }
+
+        for (let i = 0; i < merchJSON.length; i++) {
             const product = merchJSON[i]
 
             let productContainer = document.createElement("div")
@@ -38,6 +54,16 @@
             productContainer.appendChild(document.createElement("hr"))
             productContainer.appendChild(productImage)
 
+            if (product.peopleThatHasIt != undefined) {
+                let singular = product.peopleThatHasIt == 1
+
+                let peopleCounter = document.createElement("p")
+                peopleCounter.classList.add("productOwners")
+                peopleCounter.textContent = `${product.peopleThatHasIt} ${singular ? "person" : "people" } has this`
+
+                productContainer.appendChild(peopleCounter)
+            }
+
             merchDiv.appendChild(productContainer)
         }
     }
@@ -55,6 +81,12 @@
 
     function updateMerch(products) {
         let productsToRender = getActiveMerch(products)
+            .filter((product) =>
+                product.name.toLowerCase().includes(search.toLowerCase())
+                || product.tags.find((tag) => 
+                    search.toLowerCase().includes(tag.toLowerCase())
+                )
+            )
 
         renderMerches(productsToRender)
     }
@@ -86,14 +118,22 @@
                         activeMerchTypes.push(productType)
                     }
 
+                    search = searchBar.value
                     updateMerch(merchJSON.products)
                 }
             }
         }
+
+        searchButton.onclick = () => {
+            search = searchBar.value
+            updateMerch(merchJSON.products)
+        }
     } else {
         let errorText = document.createElement('p')
         errorText.textContent = "Merch Data failed to load, please refresh the page!"
+        errorText.classList.add("translucent", "noneFoundText")
 
+        merchDiv.classList.add("noneFound")
         merchDiv.appendChild(errorText)
     }
 })()

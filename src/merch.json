@@ -6,7 +6,8 @@
             "characters": ["Cosmo"],
             "tags": ["cute"],
 
-            "image": "assets/merch/cosmo_keychain.png"
+            "image": "assets/merch/cosmo_keychain.png",
+            "peopleThatHasIt": 1
         },
         {
             "type": "Keychain",
